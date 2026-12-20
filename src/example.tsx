@@ -237,44 +237,6 @@ const NAV = [
   },
 ];
 
-const TOC = [
-  ["introduction", "Introduction"],
-  ["colors", "Colors"],
-  ["typography", "Typography"],
-  ["spacing", "Spacing & radius"],
-  ["iconography", "Iconography"],
-  ["responsiveness", "Responsiveness"],
-  ["logo", "Logo"],
-  ["button", "Button"],
-  ["link", "Link"],
-  ["header-comp", "Header"],
-  ["separator", "Separator"],
-  ["input", "Input"],
-  ["dropdown", "Dropdown"],
-  ["dialog", "Dialog"],
-  ["card", "Card"],
-  ["badge", "Badge"],
-  ["navigation", "Navigation"],
-  ["sidebar", "Sidebar"],
-  ["segmented-control", "Segmented control"],
-  ["stat", "Stat"],
-  ["cover-empty", "Cover empty"],
-  ["switch", "Switch"],
-  ["panel", "Panel"],
-  ["accordion", "Accordion"],
-  ["flex", "Flex"],
-  ["loader", "Loader"],
-  ["skeleton", "Skeleton"],
-  ["tooltip", "Tooltip"],
-  ["validation", "Validation"],
-  ["alert", "Alert"],
-  ["list", "List"],
-  ["textarea", "Textarea"],
-  ["led", "LED"],
-  ["joystick", "Joystick"],
-  ["scroller", "Scroller"],
-] as const;
-
 type IconProps = {
   d?: string;
   children?: React.ReactNode;
@@ -422,6 +384,24 @@ function SidebarDemo() {
         </Sidebar>
       </div>
     </div>
+  );
+}
+
+function LoadingButtonDemo() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  useEffect(() => {
+    if (!isSubmitting) return undefined;
+    const timeout = window.setTimeout(() => setIsSubmitting(false), 1600);
+    return () => window.clearTimeout(timeout);
+  }, [isSubmitting]);
+  return (
+    <Button
+      className="gc-btn--primary"
+      isLoading={isSubmitting}
+      onClick={() => setIsSubmitting(true)}
+    >
+      {isSubmitting ? "Submitting…" : "Submit"}
+    </Button>
   );
 }
 
@@ -963,7 +943,7 @@ function App() {
             <div className="docs-section-eyebrow">Components / 02</div>
             <h2 className="docs-section-title">Button</h2>
             <p className="docs-section-desc">
-              Five visual variants and a small size. Buttons are{" "}
+              Five visual variants, three sizes and a loading state. Buttons are{" "}
               <code>&lt;button&gt;</code> elements; never wrap them in anchors.
             </p>
 
@@ -997,6 +977,30 @@ function App() {
               <Button className="gc-btn--small gc-btn--primary">Small</Button>
               <Button className="gc-btn--primary">Default</Button>
               <Button className="gc-btn--large gc-btn--primary">Large</Button>
+            </Demo>
+
+            <h3 className="docs-subsection-title">Loading</h3>
+            <p className="docs-subsection-desc">
+              While a request is in flight, set <code>isLoading</code> and swap
+              the label for a progress verb. The button shows a spinner, is
+              marked <code>aria-busy</code> and is disabled so it can&apos;t be
+              submitted twice. Click Submit to try it.
+            </p>
+            <Demo
+              code={`<Button className="gc-btn--primary" isLoading>
+  Saving…
+</Button>`}
+            >
+              <LoadingButtonDemo />
+              <Button className="gc-btn--primary" isLoading>
+                Saving…
+              </Button>
+              <Button className="gc-btn--outline" isLoading>
+                Loading…
+              </Button>
+              <Button className="gc-btn--small gc-btn--primary" isLoading>
+                Sending…
+              </Button>
             </Demo>
           </section>
 
@@ -1763,19 +1767,6 @@ function App() {
             <div>Built by the CODA_ team</div>
           </footer>
         </main>
-
-        <aside className="docs-toc" aria-label="On this page">
-          <div className="toc-title">On this page</div>
-          {TOC.map(([id, label]) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              className={activeId === id ? "active" : ""}
-            >
-              {label}
-            </a>
-          ))}
-        </aside>
       </div>
     </div>
   );

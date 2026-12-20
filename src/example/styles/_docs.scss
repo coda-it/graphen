@@ -135,7 +135,7 @@ body.docs-body {
 
 .docs-app {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr) 240px;
+  grid-template-columns: 280px minmax(0, 1fr);
   align-items: start;
   max-width: 1480px;
   margin: 0 auto;
@@ -202,40 +202,6 @@ body.docs-body {
   min-width: 0;
   max-width: 920px;
   padding: 48px 64px 120px;
-}
-
-.docs-toc {
-  position: sticky;
-  top: 56px;
-  max-height: calc(100vh - 56px);
-  padding: 60px 24px 40px 12px;
-  overflow-y: auto;
-  font-size: 12.5px;
-
-  .toc-title {
-    margin-bottom: 12px;
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-subtle);
-  }
-
-  a {
-    display: block;
-    margin-left: -1px;
-    padding: 4px 0 4px 12px;
-    border-left: 1px solid var(--border);
-    color: var(--text-muted);
-    transition: color 0.12s, border-color 0.12s;
-
-    &:hover { color: var(--text); }
-
-    &.active {
-      border-left-color: var(--accent);
-      color: var(--text);
-    }
-  }
 }
 
 .docs-eyebrow {
@@ -387,6 +353,13 @@ body.docs-body {
   scroll-margin-top: 72px;
 
   &:first-child { margin-top: 0; }
+}
+
+.docs-subsection-desc {
+  max-width: 65ch;
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: var(--text-muted);
 }
 
 .docs-tokens {
@@ -874,7 +847,6 @@ body.docs-body {
 
 @media (max-width: 1180px) {
   .docs-app { grid-template-columns: 240px minmax(0, 1fr); }
-  .docs-toc { display: none; }
   .docs-content { padding: 40px 40px 80px; }
 }
 
