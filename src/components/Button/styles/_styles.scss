@@ -60,6 +60,10 @@
     &:hover {
       background: darken($gb-color-primary, 10%);
     }
+
+    &.gc-btn--loading {
+      background: darken($gb-color-primary, 6%);
+    }
   }
 
   &--outline,
@@ -107,5 +111,33 @@
     opacity: 0.45;
     cursor: not-allowed;
     pointer-events: none;
+  }
+
+  &--loading,
+  &--loading[disabled] {
+    opacity: 1;
+    cursor: progress;
+    pointer-events: auto;
+
+    &:active {
+      transform: none;
+    }
+  }
+
+  &__spinner {
+    flex: none;
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentcolor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: gc-loading 0.7s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+      border-right-color: currentcolor;
+      opacity: 0.6;
+    }
   }
 }
