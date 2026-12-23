@@ -8,6 +8,7 @@ type Props = {
   validation?: string;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
   value?: string;
+  placeholder?: string;
 };
 
 function Input({
@@ -17,6 +18,7 @@ function Input({
   validation = undefined,
   onChange = () => {},
   value,
+  placeholder = undefined,
 }: Props) {
   const inputClasses = classNames(className, "gc-input");
   const fieldClasses = classNames("gc-input__field", {
@@ -32,6 +34,7 @@ function Input({
     validation,
     onChange,
     value,
+    placeholder,
   };
 
   return (

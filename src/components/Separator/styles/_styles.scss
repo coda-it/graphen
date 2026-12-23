@@ -2,5 +2,12 @@
   height: 1px;
   margin: 8px 0;
   border: 0;
-  background: $gb-color-component-dark;
+  background: $gb-color-separator;
+
+  &--vertical {
+    flex: none;
+    width: 1px;
+    height: 28px;
+    margin: 0;
+  }
 }

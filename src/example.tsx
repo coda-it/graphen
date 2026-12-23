@@ -46,57 +46,62 @@ const VERSION = GRAPHEN_VERSION;
 
 const TOKENS = [
   [
-    "#337ab7",
+    "#2f6fdc",
     "Primary",
     "Default brand color, links and primary actions",
     "$gb-color-primary",
   ],
   [
-    "#585858",
+    "#1a2334",
     "Text",
     "Body copy, headings, default foreground",
     "$gb-color-text",
   ],
-  ["#337ab7", "Link", "Inline and standalone hyperlinks", "$gb-color-link"],
+  ["#2f6fdc", "Link", "Inline and standalone hyperlinks", "$gb-color-link"],
   [
-    "#f5f5f5",
+    "#eef3fa",
     "Component",
     "Default surface for cards, inputs, buttons",
     "$gb-color-component",
   ],
   [
-    "#e5e5e5",
+    "#dfe7f3",
     "Component dark",
     "Hover state for component surfaces",
     "$gb-color-component-dark",
   ],
   [
-    "#0ea348",
+    "#15803d",
     "Success",
     "Positive feedback, confirmation states",
     "$gb-color-success",
   ],
-  ["#337ab7", "Info", "Neutral messaging, hints", "$gb-color-info"],
-  ["#db5551", "Danger", "Errors, destructive actions", "$gb-color-danger"],
+  ["#2f6fdc", "Info", "Neutral messaging, hints", "$gb-color-info"],
+  ["#cc3340", "Danger", "Errors, destructive actions", "$gb-color-danger"],
 ] as const;
 
 const TYPE_SCALE = [
   {
     meta: "36 / 1.1",
     token: "$gb-fs-display",
-    style: { fontSize: 36, fontWeight: 500, letterSpacing: "-0.02em" },
+    style: {
+      fontSize: 36,
+      lineHeight: 1.1,
+      fontWeight: 600,
+      letterSpacing: "-0.035em",
+    },
     sample: "The quick brown fox",
   },
   {
     meta: "22 / 1.3",
     token: "$gb-fs-h1",
-    style: { fontSize: 22, fontWeight: 500 },
+    style: { fontSize: 22, fontWeight: 600, letterSpacing: "-0.02em" },
     sample: "The quick brown fox jumps over",
   },
   {
     meta: "17 / 1.4",
     token: "$gb-fs-h2",
-    style: { fontSize: 17, fontWeight: 500 },
+    style: { fontSize: 17, fontWeight: 600, letterSpacing: "-0.01em" },
     sample: "The quick brown fox jumps over the lazy dog",
   },
   {
@@ -137,28 +142,44 @@ const BREAKPOINTS = [
 ] as const;
 
 const RADIUS = [
-  ["$gb-r-sm", "4 px", 4],
-  ["$gb-r", "6 px", 6],
-  ["$gb-r-lg", "10 px", 10],
+  ["$gb-r-sm", "6 px", 6],
+  ["$gb-r", "10 px", 10],
+  ["$gb-r-lg", "16 px", 16],
   ["$gb-r-full", "9999 px", 999],
 ] as const;
 
-const ICONS: ReadonlyArray<readonly [string, string]> = [
-  ["chevron-up", "M6 15l6-6 6 6"],
-  ["chevron-right", "M9 6l6 6-6 6"],
-  ["chevron-down", "M6 9l6 6 6-6"],
-  ["chevron-left", "M15 6l-6 6 6 6"],
-  ["flame", "M12 3s4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 1-3s0 2 2 2 1-3 1-7z"],
-  ["user", ""],
-  ["menu", "M4 7h16M4 12h16M4 17h16"],
-  ["menu-add", "M4 7h16M4 12h10M4 17h16M17 12h5M19.5 9.5v5"],
-  ["menu-sort", "M4 7h12M4 12h8M4 17h12 m6 -3 3 3-3 3"],
-  ["thermometer", "M14 14V5a2 2 0 1 0-4 0v9a4 4 0 1 0 4 0z"],
-  ["target", ""],
-  ["record", ""],
-  ["circle", ""],
-  ["plus", "M12 5v14M5 12h14"],
-];
+const ICONS: Record<string, React.ReactNode> = {
+  "chevron-up": <path d="m6 15 6-6 6 6" />,
+  "chevron-right": <path d="m9 6 6 6-6 6" />,
+  "chevron-down": <path d="m6 9 6 6 6-6" />,
+  "chevron-left": <path d="m15 6-6 6 6 6" />,
+  flame: <path d="M12 3s4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 1-3s0 2 2 2 1-3 1-7z" />,
+  user: (
+    <>
+      <circle cx="12" cy="8" r="3.5" />
+      <path d="M5 21c0-3.5 3.1-6 7-6s7 2.5 7 6" />
+    </>
+  ),
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  "menu-add": <path d="M4 7h16M4 12h10M4 17h16M17 12h5M19.5 9.5v5" />,
+  "menu-sort": <path d="M4 7h12M4 12h8M4 17h12m2-3 3 3-3 3" />,
+  thermometer: <path d="M14 14V5a2 2 0 1 0-4 0v9a4 4 0 1 0 4 0z" />,
+  target: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+    </>
+  ),
+  record: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="4" fill="currentColor" />
+    </>
+  ),
+  circle: <circle cx="12" cy="12" r="9" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+};
 
 const ICON_SET: ReadonlyArray<
   readonly [string, (props: { className?: string }) => React.ReactElement]
@@ -236,6 +257,9 @@ const NAV = [
     ],
   },
 ];
+
+const COMPONENT_COUNT = NAV.find((group) => group.title === "Components")?.items
+  .length;
 
 type IconProps = {
   d?: string;
@@ -421,8 +445,33 @@ function ScrollerDemo() {
   );
 }
 
+const CODE_TOKEN =
+  /(=>)|("[^"]*")|(<\/?[A-Za-z][\w.]*|\/?>)|([A-Za-z][\w-]*)(?==["{])/g;
+
+function highlightCode(code: string) {
+  const nodes: React.ReactNode[] = [];
+  let lastIndex = 0;
+  Array.from(code.matchAll(CODE_TOKEN)).forEach((match) => {
+    const [text, arrow, string, tag] = match;
+    const index = match.index || 0;
+    if (arrow) return;
+    let className = "tok-attr";
+    if (string) className = "tok-str";
+    if (tag) className = "tok-tag";
+    nodes.push(code.slice(lastIndex, index));
+    nodes.push(
+      <span key={index} className={className}>
+        {text}
+      </span>
+    );
+    lastIndex = index + text.length;
+  });
+  nodes.push(code.slice(lastIndex));
+  return nodes;
+}
+
 type DemoProps = {
-  code: React.ReactNode;
+  code: string;
   stageClass?: string;
   children: React.ReactNode;
 };
@@ -471,7 +520,7 @@ function Demo({ code, stageClass = "", children }: DemoProps) {
         </button>
       </div>
       <div className={`stage ${stageClass}`}>{children}</div>
-      <pre className="code">{code}</pre>
+      <pre className="code">{highlightCode(code)}</pre>
     </div>
   );
 }
@@ -495,6 +544,44 @@ function HexLogoMark() {
   );
 }
 
+// [center x, center y, fill opacity]
+const HERO_LATTICE = [
+  [116.2, 50, 0],
+  [192.4, 50, 0],
+  [268.6, 50, 0.22],
+  [344.8, 50, 0.1],
+  [421.1, 50, 0],
+  [154.3, 116, 0],
+  [230.5, 116, 0.08],
+  [306.7, 116, 0],
+  [382.9, 116, 0.14],
+  [459.2, 116, 0],
+  [268.6, 182, 0.05],
+  [344.8, 182, 0.2],
+  [421.1, 182, 0],
+  [306.7, 248, 0],
+  [382.9, 248, 0.09],
+  [459.2, 248, 0],
+  [421.1, 314, 0],
+] as const;
+
+function HeroLattice() {
+  return (
+    <svg className="docs-hero-lattice" viewBox="0 0 460 370" aria-hidden="true">
+      {HERO_LATTICE.map(([x, y, opacity]) => (
+        <path
+          key={`${x}-${y}`}
+          d={`M${x} ${y - 41}l35.5 20.5v41l-35.5 20.5l-35.5 -20.5v-41z`}
+          fill="currentColor"
+          fillOpacity={opacity}
+          stroke="currentColor"
+          strokeOpacity={0.22}
+        />
+      ))}
+    </svg>
+  );
+}
+
 const INSTALL_CMDS: Record<string, string> = {
   npm: "npm i graphen",
   pnpm: "pnpm add graphen",
@@ -507,7 +594,13 @@ const DROPDOWN_ITEMS = [
   { value: "green", label: "Green" },
 ] as const;
 
-function IconCell({ name, d }: { name: string; d: string }) {
+function IconCell({
+  name,
+  children,
+}: {
+  name: string;
+  children: React.ReactNode;
+}) {
   const [copied, setCopied] = useState(false);
   return (
     <div
@@ -538,7 +631,7 @@ function IconCell({ name, d }: { name: string; d: string }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d={d} />
+        {children}
       </svg>
       <span style={copied ? { color: "var(--gb-success)" } : undefined}>
         {copied ? "copied!" : name}
@@ -557,6 +650,7 @@ function App() {
   const [installTab, setInstallTab] =
     useState<keyof typeof INSTALL_CMDS>("npm");
   const [activeId, setActiveId] = useState<string>("introduction");
+  const [isNavOpen, setIsNavOpen] = useState(false);
   const [installCopied, setInstallCopied] = useState(false);
   const [dropdownValue, setDropdownValue] = useState("red");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -570,6 +664,23 @@ function App() {
       /* noop */
     }
   }, [theme]);
+
+  useEffect(() => {
+    if (!isNavOpen) return undefined;
+    const closeNav = () => setIsNavOpen(false);
+    const closeNavOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeNav();
+    };
+    const desktopQuery = window.matchMedia("(min-width: 761px)");
+    document.body.classList.add("docs-nav-open");
+    document.addEventListener("keydown", closeNavOnEscape);
+    desktopQuery.addEventListener("change", closeNav);
+    return () => {
+      document.body.classList.remove("docs-nav-open");
+      document.removeEventListener("keydown", closeNavOnEscape);
+      desktopQuery.removeEventListener("change", closeNav);
+    };
+  }, [isNavOpen]);
 
   useEffect(() => {
     const sections = Array.from(
@@ -621,6 +732,16 @@ function App() {
         <div className="docs-tools">
           <button
             type="button"
+            className="docs-icon-btn docs-nav-toggle"
+            aria-label={isNavOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={isNavOpen}
+            aria-controls="docs-nav"
+            onClick={() => setIsNavOpen((value) => !value)}
+          >
+            <StrokeIcon stroke={1.8} d="M4 7h16M4 12h16M4 17h16" />
+          </button>
+          <button
+            type="button"
             className="docs-icon-btn"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             aria-label="Toggle theme"
@@ -657,7 +778,11 @@ function App() {
       </header>
 
       <div className="docs-app" id="top">
-        <nav className="docs-sidebar" aria-label="Documentation">
+        <nav
+          className={`docs-sidebar${isNavOpen ? " docs-sidebar--open" : ""}`}
+          id="docs-nav"
+          aria-label="Documentation"
+        >
           {NAV.map((group) => (
             <div className="group" key={group.title}>
               <div className="group-title">{group.title}</div>
@@ -666,6 +791,7 @@ function App() {
                   key={item.id}
                   href={`#${item.id}`}
                   className={activeId === item.id ? "active" : ""}
+                  onClick={() => setIsNavOpen(false)}
                 >
                   {item.label}
                   {"count" in item && item.count ? (
@@ -673,6 +799,11 @@ function App() {
                   ) : null}
                 </a>
               ))}
+              {group.title === "Getting started" && (
+                <a href="https://github.com/coda-it/graphen/tree/master/docs/changelogs">
+                  Changelog<span className="count">{VERSION}</span>
+                </a>
+              )}
             </div>
           ))}
           <div className="group">
@@ -683,80 +814,85 @@ function App() {
 
         <main className="docs-content">
           <section className="docs-section" id="introduction">
-            <div className="docs-eyebrow">
-              <span className="dot" /> Component library · {VERSION} · MIT
+            <div className="docs-hero">
+              <HeroLattice />
+              <div className="docs-eyebrow">
+                <span className="dot" /> Component library · {VERSION} · MIT
+              </div>
+              <h1 className="docs-title">
+                A minimal toolkit for{" "}
+                <span className="tone">clean&nbsp;interfaces.</span>
+              </h1>
+              <p className="docs-lede">
+                Graphen is a small, opinionated set of UI primitives — built on
+                plain CSS variables and lightweight markup. No runtime, no
+                theming engine. Drop the stylesheet, use the classes, ship.
+              </p>
+
+              <div
+                className="docs-install"
+                id="installation"
+                role="group"
+                aria-label="Install Graphen"
+              >
+                <div className="tabs" role="tablist">
+                  {(
+                    Object.keys(INSTALL_CMDS) as Array<
+                      keyof typeof INSTALL_CMDS
+                    >
+                  ).map((k) => (
+                    <button
+                      key={k}
+                      type="button"
+                      role="tab"
+                      className="tab"
+                      aria-selected={installTab === k}
+                      onClick={() => setInstallTab(k)}
+                    >
+                      {k}
+                    </button>
+                  ))}
+                </div>
+                <div className="cmd">
+                  <span className="prompt">$</span>
+                  <span>{installCmd}</span>
+                  <button
+                    type="button"
+                    aria-label="Copy install command"
+                    title="Copy"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(installCmd);
+                      } catch {
+                        /* noop */
+                      }
+                      setInstallCopied(true);
+                      window.setTimeout(() => setInstallCopied(false), 900);
+                    }}
+                    style={installCopied ? { color: "#8fe0b4" } : undefined}
+                  >
+                    <StrokeIcon size={14}>
+                      <rect x="9" y="9" width="11" height="11" rx="2" />
+                      <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+                    </StrokeIcon>
+                  </button>
+                </div>
+              </div>
             </div>
-            <h1 className="docs-title">
-              A minimal toolkit for clean&nbsp;interfaces.
-            </h1>
-            <p className="docs-lede">
-              Graphen is a small, opinionated set of UI primitives — built on
-              plain CSS variables and lightweight markup. No runtime, no theming
-              engine. Drop the stylesheet, use the classes, ship.
-            </p>
 
             <div className="docs-meta-row">
               <span>
-                <strong>14</strong> components
+                <strong>{COMPONENT_COUNT}</strong> components
               </span>
-              <span className="sep" />
               <span>
                 <strong>32</strong> tokens
               </span>
-              <span className="sep" />
-              <span>Zero runtime</span>
-              <span className="sep" />
-              <span>SCSS first</span>
-            </div>
-
-            <div
-              className="docs-install"
-              id="installation"
-              role="group"
-              aria-label="Install Graphen"
-            >
-              <div className="tabs" role="tablist">
-                {(
-                  Object.keys(INSTALL_CMDS) as Array<keyof typeof INSTALL_CMDS>
-                ).map((k) => (
-                  <button
-                    key={k}
-                    type="button"
-                    role="tab"
-                    className="tab"
-                    aria-selected={installTab === k}
-                    onClick={() => setInstallTab(k)}
-                  >
-                    {k}
-                  </button>
-                ))}
-              </div>
-              <div className="cmd">
-                <span className="prompt">$</span>
-                <span>{installCmd}</span>
-                <button
-                  type="button"
-                  aria-label="Copy install command"
-                  title="Copy"
-                  onClick={async () => {
-                    try {
-                      await navigator.clipboard.writeText(installCmd);
-                    } catch {
-                      /* noop */
-                    }
-                    setInstallCopied(true);
-                    window.setTimeout(() => setInstallCopied(false), 900);
-                  }}
-                  style={
-                    installCopied ? { color: "var(--gb-success)" } : undefined
-                  }
-                >
-                  <StrokeIcon size={14}>
-                    <rect x="9" y="9" width="11" height="11" rx="2" />
-                    <path d="M5 15V5a2 2 0 0 1 2-2h10" />
-                  </StrokeIcon>
-                </button>
-              </div>
+              <span>
+                <strong>SCSS</strong> first
+              </span>
+              <span>
+                <strong>Zero</strong> runtime
+              </span>
             </div>
 
             <div className="docs-comp-index" aria-label="Component index">
@@ -770,7 +906,7 @@ function App() {
               </a>
               <a href="#button">
                 <span className="nm">Button</span>
-                <span className="st">5 variants</span>
+                <span className="st">6 variants</span>
               </a>
               <a href="#input">
                 <span className="nm">Input</span>
@@ -852,8 +988,10 @@ function App() {
               the parent. Click an icon to copy its name.
             </p>
             <div className="docs-icon-grid">
-              {ICONS.map(([name, d]) => (
-                <IconCell key={name} name={name} d={d} />
+              {Object.entries(ICONS).map(([name, shape]) => (
+                <IconCell key={name} name={name}>
+                  {shape}
+                </IconCell>
               ))}
             </div>
             <h3 className="docs-subsection-title">Icon set</h3>
@@ -943,7 +1081,7 @@ function App() {
             <div className="docs-section-eyebrow">Components / 02</div>
             <h2 className="docs-section-title">Button</h2>
             <p className="docs-section-desc">
-              Five visual variants, three sizes and a loading state. Buttons are{" "}
+              Six visual variants, three sizes and a loading state. Buttons are{" "}
               <code>&lt;button&gt;</code> elements; never wrap them in anchors.
             </p>
 
@@ -1014,12 +1152,15 @@ function App() {
             </p>
             <Demo
               stageClass="column"
-              code={`<Link link="#">Primary link</Link>
+              code={`<Link link="#" skin={constants.SKIN_PRIMARY}>Primary link</Link>
 <Link link="#" skin={constants.SKIN_DEFAULT}>Default link</Link>`}
             >
               <p style={{ margin: 0, maxWidth: "60ch" }}>
                 For more on the system, see{" "}
-                <Link link="#">the design principles</Link>, or read our{" "}
+                <Link link="#" skin={constants.SKIN_PRIMARY}>
+                  the design principles
+                </Link>
+                , or read our{" "}
                 <Link link="#" skin={constants.SKIN_DEFAULT}>
                   release notes
                 </Link>{" "}
@@ -1070,22 +1211,27 @@ function App() {
             <div className="docs-section-eyebrow">Components / 05</div>
             <h2 className="docs-section-title">Separator</h2>
             <p className="docs-section-desc">
-              Horizontal dividers. Prefer over borders on parent containers when
-              content needs to feel grouped, not boxed.
+              Horizontal or vertical dividers. Prefer over borders on parent
+              containers when content needs to feel grouped, not boxed.
             </p>
-            <Demo stageClass="column" code="<Separator />">
+            <Demo
+              stageClass="column"
+              code={`<Separator />
+<Separator isVertical />`}
+            >
               <div style={{ width: "100%", maxWidth: 480 }}>
-                <div style={{ fontSize: 13.5, padding: "6px 0" }}>
-                  Section A
-                </div>
+                <div style={{ fontSize: 13.5 }}>Section A</div>
                 <Separator />
-                <div style={{ fontSize: 13.5, padding: "6px 0" }}>
-                  Section B
-                </div>
+                <div style={{ fontSize: 13.5 }}>Section B</div>
                 <Separator />
-                <div style={{ fontSize: 13.5, padding: "6px 0" }}>
-                  Section C
-                </div>
+                <div style={{ fontSize: 13.5 }}>Section C</div>
+              </div>
+              <div className="docs-separator-row">
+                <span>Documents</span>
+                <Separator isVertical />
+                <span>Photos</span>
+                <Separator isVertical />
+                <span>Settings</span>
               </div>
             </Demo>
           </section>
@@ -1099,11 +1245,17 @@ function App() {
             </p>
             <Demo
               stageClass="column"
-              code={`<Input label="Search" type="text" />
-<Input label="Email" type="email" validation="success" />`}
+              code={`<Input label="Search" type="text" placeholder="Search…" />
+<Input label="Email" type="email" placeholder="hello@graphen.dev" />
+<Input label="Username" type="text" validation="success" />`}
             >
-              <Input label="Search" type="text" />
-              <Input label="Email" type="email" validation="success" />
+              <Input label="Search" type="text" placeholder="Search…" />
+              <Input
+                label="Email"
+                type="email"
+                placeholder="hello@graphen.dev"
+              />
+              <Input label="Username" type="text" validation="success" />
             </Demo>
           </section>
 
@@ -1215,7 +1367,7 @@ function App() {
                   Override <code>--gb-primary</code> on <code>:root</code> to
                   retheme everything in one line.
                 </p>
-                <Button className="gc-btn--small gc-btn--secondary">
+                <Button className="gc-btn--small gc-btn--outline">
                   Open guide
                 </Button>
               </Card>

@@ -1,6 +1,6 @@
 .gc-dropdown {
   &__label {
-    color: $color-boulder;
+    color: $gb-color-text-muted;
     font-size: $font-size-very-large;
     font-weight: bold;
     padding-left: $spacing-small;
@@ -16,7 +16,7 @@
     display: block;
     background-color: $color-white;
     color: $gb-color-text;
-    border: 1px solid $color-silver;
+    border: 1px solid $gb-color-border-strong;
     border-radius: $radius-medium;
 
     &--disabled {
@@ -44,7 +44,7 @@
     text-align: left;
     box-shadow: $gc-shadow-default;
     border-radius: $radius-medium;
-    border: 1px solid $color-silver;
+    border: 1px solid $gb-color-border-strong;
     box-sizing: border-box;
     z-index: 99;
   }
@@ -58,7 +58,7 @@
     padding: $spacing-large;
     text-decoration: none;
     list-style: none;
-    border-top: 1px solid $color-silver;
+    border-top: 1px solid $gb-color-border-strong;
 
     &--first {
       @extend .gc-dropdown__item;
@@ -67,12 +67,12 @@
     }
 
     &--selected {
-      background-color: $colour-gallery;
+      background-color: $gb-color-component;
     }
 
     &:hover {
       cursor: pointer;
-      background-color: $color-michka;
+      background-color: $gb-color-component-dark;
     }
   }
 

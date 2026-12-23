@@ -2,14 +2,15 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 22px;
-  padding: 0 8px;
+  height: 26px;
+  padding: 0 10px;
   background: $gb-color-component;
-  border: 1px solid $gb-color-component-dark;
+  border: 1px solid transparent;
   border-radius: 999px;
-  color: $gb-color-text;
-  font-family: $gb-font-mono;
-  font-size: 11px;
+  color: $gb-color-text-muted;
+  font-family: $gb-font;
+  font-size: 12.5px;
+  font-weight: 500;
 
   &__pulse {
     width: 6px;
@@ -19,20 +20,17 @@
   }
 
   &--success {
-    background: rgba($gb-color-success, 0.1);
-    border-color: rgba($gb-color-success, 0.3);
-    color: $gb-color-success;
+    background: rgba($gb-color-success, 0.12);
+    color: mix($color-black, $gb-color-success, 16%);
   }
 
   &--danger {
-    background: rgba($gb-color-danger, 0.1);
-    border-color: rgba($gb-color-danger, 0.3);
-    color: $gb-color-danger;
+    background: rgba($gb-color-danger, 0.12);
+    color: mix($color-black, $gb-color-danger, 16%);
   }
 
   &--info {
-    background: rgba($gb-color-info, 0.1);
-    border-color: rgba($gb-color-info, 0.3);
-    color: $gb-color-info;
+    background: rgba($gb-color-info, 0.12);
+    color: mix($color-black, $gb-color-info, 16%);
   }
 }

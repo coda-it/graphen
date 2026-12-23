@@ -12,7 +12,7 @@ $gc-scroller-size: 12px;
   &__knob {
     position: absolute;
     border-radius: $radius-small;
-    background-color: $color-mercury;
+    background-color: $gb-color-border-strong;
     height: $gc-scroller-size;
     width: $gc-scroller-size;
   }
@@ -21,7 +21,7 @@ $gc-scroller-size: 12px;
     position: absolute;
     opacity: 0;
     border-radius: $radius-small;
-    background-color: $color-mercury;
+    background-color: $gb-color-border-strong;
     height: $gc-scroller-size;
     width: $gc-scroller-size;
   }
