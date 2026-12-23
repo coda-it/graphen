@@ -2,25 +2,28 @@
 
 /* Brand role */
 $gb-color-background: $color-white !default;
-$gb-color-primary: $color-astral !default;
-$gb-color-text: $color-scorpion !default;
-$gb-color-link: $color-astral !default;
-$gb-color-logo: $color-scorpion !default;
+$gb-color-primary: $color-royal !default;
+$gb-color-text: $color-ink !default;
+$gb-color-text-muted: $color-slate !default;
+$gb-color-text-subtle: $color-slate-light !default;
+$gb-color-link: $color-royal !default;
+$gb-color-logo: $color-ink !default;
 
 /* Structural role */
-$gb-color-separator: $color-mercury !default;
-$gb-color-component-light: $color-white-darker !default;
-$gb-color-component: $color-wild-sand !default;
-$gb-color-component-dark: $color-mercury !default;
+$gb-color-separator: $color-mist-border !default;
+$gb-color-border-strong: $color-mist-dark !default;
+$gb-color-component-light: $color-mist-lightest !default;
+$gb-color-component: $color-mist-light !default;
+$gb-color-component-dark: $color-mist !default;
 
 /* Functional role */
-$gb-color-success: $color-spring-green !default;
-$gb-color-success-soft: $color-mint-green !default;
-$gb-color-info: $color-astral !default;
-$gb-color-info-soft: $color-link-water !default;
-$gb-color-danger: $color-roman !default;
-$gb-color-danger-soft: $color-beauty-bush !default;
-$gb-color-disabled: $color-boulder !default;
+$gb-color-success: $color-forest !default;
+$gb-color-success-soft: mix($color-white, $gb-color-success, 88%) !default;
+$gb-color-info: $color-royal !default;
+$gb-color-info-soft: mix($color-white, $gb-color-info, 90%) !default;
+$gb-color-danger: $color-crimson !default;
+$gb-color-danger-soft: mix($color-white, $gb-color-danger, 88%) !default;
+$gb-color-disabled: $color-slate-light !default;
 
 /* Fonts */
 $gb-font: 'Geist', -apple-system, blinkmacsystemfont, 'Segoe UI', sans-serif !default;

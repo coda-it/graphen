@@ -3,12 +3,15 @@ import classNames from "classnames";
 
 type Props = {
   className?: string;
+  isVertical?: boolean;
 };
 
-function Separator({ className = "" }: Props) {
-  const dialogClasses = classNames(className, "gc-separator");
+function Separator({ className = "", isVertical = false }: Props) {
+  const separatorClasses = classNames(className, "gc-separator", {
+    "gc-separator--vertical": isVertical,
+  });
 
-  return <div className={dialogClasses} />;
+  return <div className={separatorClasses} />;
 }
 
 export default Separator;

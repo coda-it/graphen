@@ -1,10 +1,28 @@
 .gc-textarea {
   display: block;
   min-height: 35px;
-  padding: $spacing-medium $spacing-medium;
+  box-sizing: border-box;
+  padding: $spacing-large 14px;
   width: 100%;
-  border: 1px solid $gb-color-component-dark;
-  font-size: $font-size-very-large;
+  border: 1px solid $gb-color-border-strong;
+  color: $gb-color-text;
+  font-family: $gb-font;
+  font-size: 15px;
   line-height: $font-line-height-normal;
   border-radius: $radius-medium;
+  outline: none;
+  transition: border-color 0.12s, box-shadow 0.12s;
+
+  &::placeholder {
+    color: $gb-color-text-subtle;
+  }
+
+  &:hover {
+    border-color: $gb-color-text-subtle;
+  }
+
+  &:focus {
+    border-color: $gb-color-primary;
+    box-shadow: 0 0 0 3px rgba($gb-color-primary, 0.18);
+  }
 }

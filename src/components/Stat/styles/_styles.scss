@@ -1,18 +1,16 @@
 .gc-stat {
   background: $color-white;
-  border: 1px solid $gb-color-component-dark;
+  border: 1px solid $gb-color-separator;
   border-radius: $radius-large;
   padding: 16px 18px;
-  box-shadow:
-    0 1px 2px rgb(33 43 54 / 5%),
-    0 1px 1px rgb(33 43 54 / 3%);
+  box-shadow: $gc-shadow-small;
 
   &__key {
     font-family: $gb-font-mono;
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: $color-boulder;
+    color: $gb-color-text-subtle;
     display: flex;
     align-items: center;
     gap: 7px;
@@ -28,7 +26,7 @@
   &__value {
     font-size: 27px;
     font-weight: 600;
-    color: $color-mine-shaft;
+    color: $gb-color-text;
     margin-top: 8px;
     letter-spacing: -0.02em;
   }

@@ -18,7 +18,7 @@ describe("Colors", () => {
       cy.contains(".docs-token-row", "$gb-color-primary")
         .find(".swatch")
         .should("have.css", "background-color")
-        .and("equal", "rgb(51, 122, 183)");
+        .and("equal", "rgb(47, 111, 220)");
     });
   });
 
@@ -33,7 +33,7 @@ describe("Colors", () => {
       cy.contains(".docs-token-row", "$gb-color-text")
         .find(".swatch")
         .should("have.css", "background-color")
-        .and("equal", "rgb(88, 88, 88)");
+        .and("equal", "rgb(26, 35, 52)");
     });
   });
 
@@ -48,7 +48,7 @@ describe("Colors", () => {
       cy.contains(".docs-token-row", "$gb-color-link")
         .find(".swatch")
         .should("have.css", "background-color")
-        .and("equal", "rgb(51, 122, 183)");
+        .and("equal", "rgb(47, 111, 220)");
     });
   });
 
@@ -63,7 +63,7 @@ describe("Colors", () => {
       cy.contains(".docs-token-row", "$gb-color-component")
         .find(".swatch")
         .should("have.css", "background-color")
-        .and("equal", "rgb(245, 245, 245)");
+        .and("equal", "rgb(238, 243, 250)");
     });
   });
 });
