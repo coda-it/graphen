@@ -25,6 +25,7 @@ import {
   PanelTitle,
   Scroller,
   SegmentedControl,
+  Select,
   Separator,
   Sidebar,
   SidebarGroup,
@@ -77,6 +78,12 @@ const TOKENS = [
     "$gb-color-success",
   ],
   ["#2f6fdc", "Info", "Neutral messaging, hints", "$gb-color-info"],
+  [
+    "#a15c07",
+    "Warning",
+    "Unfinished work, missing content",
+    "$gb-color-warning",
+  ],
   ["#cc3340", "Danger", "Errors, destructive actions", "$gb-color-danger"],
 ] as const;
 
@@ -231,6 +238,7 @@ const NAV = [
       { id: "header-comp", label: "Header" },
       { id: "separator", label: "Separator" },
       { id: "input", label: "Input" },
+      { id: "select", label: "Select" },
       { id: "dropdown", label: "Dropdown" },
       { id: "dialog", label: "Dialog" },
       { id: "card", label: "Card" },
@@ -256,6 +264,11 @@ const NAV = [
       { id: "scroller", label: "Scroller" },
     ],
   },
+];
+
+const SELECT_OPTIONS = [
+  { value: "published", label: "Published" },
+  { value: "draft", label: "Draft" },
 ];
 
 const COMPONENT_COUNT = NAV.find((group) => group.title === "Components")?.items
@@ -653,6 +666,7 @@ function App() {
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [installCopied, setInstallCopied] = useState(false);
   const [dropdownValue, setDropdownValue] = useState("red");
+  const [selectValue, setSelectValue] = useState("published");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [segmentedValue, setSegmentedValue] = useState<SegmentedValue>("all");
 
@@ -1247,7 +1261,9 @@ function App() {
               stageClass="column"
               code={`<Input label="Search" type="text" placeholder="Search…" />
 <Input label="Email" type="email" placeholder="hello@graphen.dev" />
-<Input label="Username" type="text" validation="success" />`}
+<Input label="Username" type="text" validation="success" />
+<Input label="Notification email" type="email" hint="Leave empty to send none." />
+<Input label="Return address" type="url" value="https://graphen.dev" isDisabled />`}
             >
               <Input label="Search" type="text" placeholder="Search…" />
               <Input
@@ -1256,11 +1272,63 @@ function App() {
                 placeholder="hello@graphen.dev"
               />
               <Input label="Username" type="text" validation="success" />
+              <Input
+                label="Notification email"
+                type="email"
+                hint="Leave empty to send none."
+              />
+              <Input
+                label="Return address"
+                type="url"
+                value="https://graphen.dev"
+                isDisabled
+              />
+            </Demo>
+          </section>
+
+          <section className="docs-section" id="select">
+            <div className="docs-section-eyebrow">Components / 07</div>
+            <h2 className="docs-section-title">Select</h2>
+            <p className="docs-section-desc">
+              A styled native select, so the keyboard and phone pickers work out
+              of the box. Use <code>gc-select--medium</code> next to 40px
+              controls, with an <code>ariaLabel</code> when there is no label.
+            </p>
+            <Demo
+              stageClass="column"
+              code={`<Select
+  className="gc-select--full"
+  label="Status"
+  hint="Drafts are hidden from visitors."
+  options={[
+    { value: "published", label: "Published" },
+    { value: "draft", label: "Draft" },
+  ]}
+  value={status}
+  onChange={(event) => setStatus(event.target.value)}
+/>
+<Select className="gc-select--medium" ariaLabel="Category" options={options} />
+<Select label="Locked" options={options} isDisabled />`}
+            >
+              <Select
+                className="gc-select--full"
+                label="Status"
+                hint="Drafts are hidden from visitors."
+                options={SELECT_OPTIONS}
+                value={selectValue}
+                onChange={(event) => setSelectValue(event.target.value)}
+              />
+              <Select
+                className="gc-select--medium"
+                ariaLabel="Category"
+                options={SELECT_OPTIONS}
+              />
+              <Select label="Locked" options={SELECT_OPTIONS} isDisabled />
             </Demo>
           </section>
 
           <section className="docs-section" id="dropdown">
-            <div className="docs-section-eyebrow">Components / 07</div>
+            <div className="docs-section-eyebrow">Components / 08</div>
             <h2 className="docs-section-title">Dropdown</h2>
             <p className="docs-section-desc">
               A compact selector for short option lists. Keep labels clear and
@@ -1294,11 +1362,14 @@ function App() {
           </section>
 
           <section className="docs-section" id="dialog">
-            <div className="docs-section-eyebrow">Components / 08</div>
+            <div className="docs-section-eyebrow">Components / 09</div>
             <h2 className="docs-section-title">Dialog</h2>
             <p className="docs-section-desc">
               A fixed overlay surface for focused messages and short actions.
-              Render it conditionally and keep a clear dismissal path.
+              Pass <code>title</code>, <code>footer</code> and{" "}
+              <code>onClose</code> for the standard frame, with{" "}
+              <code>size</code> <code>small</code> (420px) or{" "}
+              <code>medium</code> (560px). Children alone render without it.
             </p>
             <Demo
               code={`const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -1308,10 +1379,23 @@ function App() {
 </Button>
 
 {isDialogOpen && (
-  <Dialog isOverlay>
-    <h4>Publish changes?</h4>
-    <p>This action will update the public example bundle.</p>
-    <Button onClick={() => setIsDialogOpen(false)}>Close</Button>
+  <Dialog
+    isOverlay
+    size="small"
+    title="Publish changes?"
+    onClose={() => setIsDialogOpen(false)}
+    footer={
+      <>
+        <Button className="gc-btn--secondary" onClick={() => setIsDialogOpen(false)}>
+          Cancel
+        </Button>
+        <Button className="gc-btn--primary" onClick={() => setIsDialogOpen(false)}>
+          Publish
+        </Button>
+      </>
+    }
+  >
+    This action will update the public example bundle.
   </Dialog>
 )}`}
             >
@@ -1322,25 +1406,42 @@ function App() {
                 Open dialog
               </Button>
               {isDialogOpen && (
-                <Dialog isOverlay>
-                  <div className="docs-dialog-content">
-                    <h4>Publish changes?</h4>
-                    <p>This action will update the public example bundle.</p>
-                    <Button onClick={() => setIsDialogOpen(false)}>
-                      Close
-                    </Button>
-                  </div>
+                <Dialog
+                  isOverlay
+                  size="small"
+                  title="Publish changes?"
+                  onClose={() => setIsDialogOpen(false)}
+                  footer={
+                    <>
+                      <Button
+                        className="gc-btn--secondary"
+                        onClick={() => setIsDialogOpen(false)}
+                      >
+                        Cancel
+                      </Button>
+                      <Button
+                        className="gc-btn--primary"
+                        onClick={() => setIsDialogOpen(false)}
+                      >
+                        Publish
+                      </Button>
+                    </>
+                  }
+                >
+                  This action will update the public example bundle.
                 </Dialog>
               )}
             </Demo>
           </section>
 
           <section className="docs-section" id="card">
-            <div className="docs-section-eyebrow">Components / 09</div>
+            <div className="docs-section-eyebrow">Components / 10</div>
             <h2 className="docs-section-title">Card</h2>
             <p className="docs-section-desc">
               A single-content surface. Don&apos;t nest cards. If a card has
-              more than one CTA, you probably want a list.
+              more than one CTA, you probably want a list. Add{" "}
+              <code>isInteractive</code> for a hover state when the whole card
+              is clickable.
             </p>
             <Demo
               code={`<Card>
@@ -1375,7 +1476,7 @@ function App() {
           </section>
 
           <section className="docs-section" id="badge">
-            <div className="docs-section-eyebrow">Components / 10</div>
+            <div className="docs-section-eyebrow">Components / 11</div>
             <h2 className="docs-section-title">Badge</h2>
             <p className="docs-section-desc">
               Small status pills. Use sparingly — one badge per row, never
@@ -1385,6 +1486,7 @@ function App() {
               code={`<Badge showPulse>idle</Badge>
 <Badge type="info" showPulse>info</Badge>
 <Badge type="success" showPulse>success</Badge>
+<Badge type="warning" showPulse>warning</Badge>
 <Badge type="danger" showPulse>danger</Badge>`}
             >
               <Badge showPulse>idle</Badge>
@@ -1394,6 +1496,9 @@ function App() {
               <Badge type="success" showPulse>
                 success
               </Badge>
+              <Badge type="warning" showPulse>
+                warning
+              </Badge>
               <Badge type="danger" showPulse>
                 danger
               </Badge>
@@ -1401,7 +1506,7 @@ function App() {
           </section>
 
           <section className="docs-section" id="navigation">
-            <div className="docs-section-eyebrow">Components / 11</div>
+            <div className="docs-section-eyebrow">Components / 12</div>
             <h2 className="docs-section-title">Navigation</h2>
             <p className="docs-section-desc">
               Horizontal navigation for top-of-page links. The active option is
@@ -1476,7 +1581,7 @@ function App() {
           </section>
 
           <section className="docs-section" id="sidebar">
-            <div className="docs-section-eyebrow">Components / 12</div>
+            <div className="docs-section-eyebrow">Components / 13</div>
             <h2 className="docs-section-title">Sidebar</h2>
             <p className="docs-section-desc">
               Vertical navigation rail for application shells. Compose it from{" "}
@@ -1520,7 +1625,7 @@ function App() {
           </section>
 
           <section className="docs-section" id="segmented-control">
-            <div className="docs-section-eyebrow">Components / 13</div>
+            <div className="docs-section-eyebrow">Components / 14</div>
             <h2 className="docs-section-title">Segmented control</h2>
             <p className="docs-section-desc">
               A pill-shaped toggle for switching between a few mutually
@@ -1548,7 +1653,7 @@ function App() {
           </section>
 
           <section className="docs-section" id="stat">
-            <div className="docs-section-eyebrow">Components / 14</div>
+            <div className="docs-section-eyebrow">Components / 15</div>
             <h2 className="docs-section-title">Stat</h2>
             <p className="docs-section-desc">
               A single key figure with a labelled, color-coded dot. Group a few
@@ -1572,7 +1677,7 @@ function App() {
           </section>
 
           <section className="docs-section" id="cover-empty">
-            <div className="docs-section-eyebrow">Components / 15</div>
+            <div className="docs-section-eyebrow">Components / 16</div>
             <h2 className="docs-section-title">Cover empty</h2>
             <p className="docs-section-desc">
               A neutral placeholder for a missing image or empty media slot. It
@@ -1591,31 +1696,33 @@ function App() {
           </section>
 
           <section className="docs-section" id="switch">
-            <div className="docs-section-eyebrow">Components / 16</div>
+            <div className="docs-section-eyebrow">Components / 17</div>
             <h2 className="docs-section-title">Switch</h2>
             <p className="docs-section-desc">
               A toggle for a single on / off setting that takes effect
               immediately. The <code>type</code> prop colors the active state to
-              match the semantic palette.
+              match the semantic palette. Name it with <code>ariaLabel</code>.
             </p>
             <Demo
               stageClass="center"
-              code={`<Switch onChange={(isSwitched) => console.log(isSwitched)} />
-<Switch isSwitched />
-<Switch isSwitched type="success" />
-<Switch isSwitched type="info" />
-<Switch isSwitched type="danger" />`}
+              code={`<Switch ariaLabel="Comments" onChange={(isSwitched) => console.log(isSwitched)} />
+<Switch ariaLabel="Comments" isSwitched />
+<Switch ariaLabel="Comments" isSwitched type="success" />
+<Switch ariaLabel="Comments" isSwitched type="info" />
+<Switch ariaLabel="Comments" isSwitched type="danger" />
+<Switch ariaLabel="Comments" isDisabled />`}
             >
-              <Switch />
-              <Switch isSwitched />
-              <Switch isSwitched type="success" />
-              <Switch isSwitched type="info" />
-              <Switch isSwitched type="danger" />
+              <Switch ariaLabel="Off" />
+              <Switch ariaLabel="Default" isSwitched />
+              <Switch ariaLabel="Success" isSwitched type="success" />
+              <Switch ariaLabel="Info" isSwitched type="info" />
+              <Switch ariaLabel="Danger" isSwitched type="danger" />
+              <Switch ariaLabel="Disabled" isDisabled />
             </Demo>
           </section>
 
           <section className="docs-section" id="panel">
-            <div className="docs-section-eyebrow">Components / 17</div>
+            <div className="docs-section-eyebrow">Components / 18</div>
             <h2 className="docs-section-title">Panel</h2>
             <p className="docs-section-desc">
               A composable surface for grouping related content. Combine{" "}
@@ -1653,7 +1760,7 @@ function App() {
           </section>
 
           <section className="docs-section" id="accordion">
-            <div className="docs-section-eyebrow">Components / 18</div>
+            <div className="docs-section-eyebrow">Components / 19</div>
             <h2 className="docs-section-title">Accordion</h2>
             <p className="docs-section-desc">
               A collapsible panel for secondary content. It starts collapsed by
@@ -1674,7 +1781,7 @@ function App() {
           </section>
 
           <section className="docs-section" id="flex">
-            <div className="docs-section-eyebrow">Components / 19</div>
+            <div className="docs-section-eyebrow">Components / 20</div>
             <h2 className="docs-section-title">Flex</h2>
             <p className="docs-section-desc">
               A thin flexbox wrapper. <code>FlexItem</code> children opt into
@@ -1708,7 +1815,7 @@ function App() {
           </section>
 
           <section className="docs-section" id="loader">
-            <div className="docs-section-eyebrow">Components / 20</div>
+            <div className="docs-section-eyebrow">Components / 21</div>
             <h2 className="docs-section-title">Loader</h2>
             <p className="docs-section-desc">
               An indeterminate spinner for blocking waits. The ring mixes white
@@ -1722,7 +1829,7 @@ function App() {
           </section>
 
           <section className="docs-section" id="skeleton">
-            <div className="docs-section-eyebrow">Components / 21</div>
+            <div className="docs-section-eyebrow">Components / 22</div>
             <h2 className="docs-section-title">Skeleton</h2>
             <p className="docs-section-desc">
               A shimmering placeholder line for content that is still loading.
@@ -1743,7 +1850,7 @@ function App() {
           </section>
 
           <section className="docs-section" id="tooltip">
-            <div className="docs-section-eyebrow">Components / 22</div>
+            <div className="docs-section-eyebrow">Components / 23</div>
             <h2 className="docs-section-title">Tooltip</h2>
             <p className="docs-section-desc">
               A small anchored bubble for contextual feedback. It positions
@@ -1764,11 +1871,12 @@ function App() {
           </section>
 
           <section className="docs-section" id="validation">
-            <div className="docs-section-eyebrow">Components / 23</div>
+            <div className="docs-section-eyebrow">Components / 24</div>
             <h2 className="docs-section-title">Validation</h2>
             <p className="docs-section-desc">
-              Wraps a form control and reveals a tooltip with the validation
-              message on hover. Hover the inputs below to see it.
+              Wraps a form control and shows the validation message under it.
+              Input and Select inside it are linked to the message for screen
+              readers.
             </p>
             <Demo
               stageClass="column"
@@ -1789,7 +1897,7 @@ function App() {
           </section>
 
           <section className="docs-section" id="alert">
-            <div className="docs-section-eyebrow">Components / 24</div>
+            <div className="docs-section-eyebrow">Components / 25</div>
             <h2 className="docs-section-title">Alert</h2>
             <p className="docs-section-desc">
               A bordered message box for inline page-level feedback. Styles-only
@@ -1812,7 +1920,7 @@ function App() {
           </section>
 
           <section className="docs-section" id="list">
-            <div className="docs-section-eyebrow">Components / 25</div>
+            <div className="docs-section-eyebrow">Components / 26</div>
             <h2 className="docs-section-title">List</h2>
             <p className="docs-section-desc">
               A bordered stack of rows for simple records. Styles-only primitive
@@ -1835,7 +1943,7 @@ function App() {
           </section>
 
           <section className="docs-section" id="textarea">
-            <div className="docs-section-eyebrow">Components / 26</div>
+            <div className="docs-section-eyebrow">Components / 27</div>
             <h2 className="docs-section-title">Textarea</h2>
             <p className="docs-section-desc">
               Multi-line text input matching the Input styling. Styles-only
@@ -1854,7 +1962,7 @@ function App() {
           </section>
 
           <section className="docs-section" id="led">
-            <div className="docs-section-eyebrow">Components / 27</div>
+            <div className="docs-section-eyebrow">Components / 28</div>
             <h2 className="docs-section-title">LED</h2>
             <p className="docs-section-desc">
               A status light for dashboards and device panels. Add{" "}
@@ -1876,7 +1984,7 @@ function App() {
           </section>
 
           <section className="docs-section" id="joystick">
-            <div className="docs-section-eyebrow">Components / 28</div>
+            <div className="docs-section-eyebrow">Components / 29</div>
             <h2 className="docs-section-title">Joystick</h2>
             <p className="docs-section-desc">
               A draggable two-axis control for hardware-like interfaces. Drag
@@ -1895,7 +2003,7 @@ function App() {
           </section>
 
           <section className="docs-section" id="scroller">
-            <div className="docs-section-eyebrow">Components / 29</div>
+            <div className="docs-section-eyebrow">Components / 30</div>
             <h2 className="docs-section-title">Scroller</h2>
             <p className="docs-section-desc">
               A draggable horizontal slider for scrubbing through a range. Drag

@@ -14,6 +14,7 @@
   --gb-component-dark: #dfe7f3;
   --gb-success: #15803d;
   --gb-info: #2f6fdc;
+  --gb-warning: #a15c07;
   --gb-danger: #cc3340;
   --bg: #fff;
   --bg-elev: #fff;
@@ -540,6 +541,7 @@ body.docs-body {
 .tok-str { color: #8fe0b4; }
 
 .docs-demo .gc-input,
+.docs-demo .gc-select--full,
 .docs-demo .gc-textarea {
   width: 100%;
   max-width: 320px;
@@ -849,24 +851,6 @@ body.docs-body {
 .docs-col { display: flex; flex-direction: column; gap: 12px; }
 .docs-spacer-y { height: 16px; }
 
-.docs-dialog-content {
-  max-width: 320px;
-  padding: 14px;
-
-  h4 {
-    margin: 0 0 8px;
-    font-size: 19px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
-
-  p {
-    margin: 0 0 20px;
-    color: var(--text-muted);
-    font-size: 14.5px;
-  }
-}
-
 .docs-card-eyebrow {
   margin-bottom: 10px;
   font-size: 13px;
@@ -911,6 +895,10 @@ body.docs-body {
   .gc-dropdown__link { color: var(--text); }
 
   .gc-dropdown__label,
+  .gc-input__hint,
+  .gc-select__hint,
+  .gc-select__icon,
+  .gc-dialog__close,
   .gc-section-header__sub,
   .gc-stat__key { color: var(--text-muted); }
 
@@ -929,6 +917,7 @@ body.docs-body {
   .gc-dropdown__content,
   .gc-list__item,
   .gc-input__field,
+  .gc-select__field,
   .gc-textarea {
     background: var(--bg-elev);
     color: var(--text);
@@ -943,7 +932,8 @@ body.docs-body {
   .gc-list__item,
   .gc-panel { border-color: var(--border); }
 
-  .gc-card:hover,
+  .gc-card--interactive:hover,
+  .gc-select__field:not(:hover, :focus, .gc-select__field--success, .gc-select__field--danger),
   .gc-dropdown__btn,
   .gc-dropdown__content,
   .gc-dropdown__item,
@@ -956,11 +946,11 @@ body.docs-body {
   .gc-card,
   .gc-section-header,
   .gc-stat { box-shadow: 0 1px 0 rgb(0 0 0 / 40%), 0 1px 2px rgb(0 0 0 / 50%); }
-  .gc-card:hover { box-shadow: 0 1px 0 rgb(0 0 0 / 40%), 0 6px 20px rgb(0 0 0 / 40%); }
+  .gc-card--interactive:hover { box-shadow: 0 1px 0 rgb(0 0 0 / 40%), 0 6px 20px rgb(0 0 0 / 40%); }
 
   .gc-badge { background: var(--surface-2); color: var(--text-muted); }
 
-  @each $status in success, danger, info {
+  @each $status in success, warning, danger, info {
     .gc-badge--#{$status},
     .gc-alert--#{$status},
     .gc-tooltip--#{$status} {
@@ -993,10 +983,11 @@ body.docs-body {
     &:hover { background: var(--accent-soft); color: var(--accent-text); }
   }
 
-  .gc-switch { border-color: var(--border-strong); }
+  .gc-validation__message--success { color: color-mix(in oklab, var(--gb-success) 50%, white); }
+  .gc-validation__message--danger { color: color-mix(in oklab, var(--gb-danger) 50%, white); }
 
-  .gc-switch:not(.gc-switch--success, .gc-switch--info, .gc-switch--danger) .gc-switch__slider,
-  .gc-switch__input:not(:checked) + .gc-switch__slider { background-color: var(--surface-2); }
+  .gc-dialog__footer { border-top-color: var(--border); }
+  .gc-dialog__close:hover { background: var(--surface-2); }
 
   .gc-scroller { background: var(--surface-2); border-color: var(--border-strong); }
   .gc-skeleton { --base-color: var(--surface-2); --highlight-color: var(--border-strong); }

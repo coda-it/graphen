@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useId } from "react";
 import classNames from "classnames";
-import Tooltip from "../Tooltip";
+import ValidationContext from "./context";
 
 type Props = {
   className?: string;
@@ -15,18 +15,27 @@ function Validation({
   type = "success",
   message = null,
 }: Props) {
+  const messageId = useId();
   const validationClasses = classNames(className, "gc-validation");
-
-  const tooltip = message ? (
-    <Tooltip className="gc-validation__message" type={type}>
-      {message}
-    </Tooltip>
-  ) : null;
+  const messageClasses = classNames("gc-validation__message", {
+    "gc-validation__message--success": type === "success",
+    "gc-validation__message--danger": type === "danger",
+  });
 
   return (
     <div className={validationClasses}>
-      {children}
-      {tooltip}
+      <ValidationContext.Provider value={message ? messageId : undefined}>
+        {children}
+      </ValidationContext.Provider>
+      {message && (
+        <div
+          id={messageId}
+          className={messageClasses}
+          role={type === "danger" ? "alert" : "status"}
+        >
+          {message}
+        </div>
+      )}
     </div>
   );
 }

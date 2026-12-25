@@ -21,6 +21,8 @@ $gb-color-success: $color-forest !default;
 $gb-color-success-soft: mix($color-white, $gb-color-success, 88%) !default;
 $gb-color-info: $color-royal !default;
 $gb-color-info-soft: mix($color-white, $gb-color-info, 90%) !default;
+$gb-color-warning: $color-amber !default;
+$gb-color-warning-soft: mix($color-white, $gb-color-warning, 88%) !default;
 $gb-color-danger: $color-crimson !default;
 $gb-color-danger-soft: mix($color-white, $gb-color-danger, 88%) !default;
 $gb-color-disabled: $color-slate-light !default;

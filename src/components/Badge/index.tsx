@@ -3,7 +3,7 @@ import classNames from "classnames";
 
 type Props = {
   className?: string;
-  type?: "default" | "info" | "success" | "danger";
+  type?: "default" | "info" | "success" | "warning" | "danger";
   children?: React.ReactNode;
   showPulse?: boolean;
 };

@@ -1,30 +1,40 @@
-$gx-switch-btn-size: 26px;
+$gx-switch-btn-size: 18px;
+$gx-switch-width: 40px;
+$gx-switch-height: 24px;
+$gx-switch-offset: calc(($gx-switch-height - $gx-switch-btn-size) / 2);
 
 @mixin gx-switch() {
   $parent-selector: &;
 
-  border: 1px solid $gb-color-separator;
   position: relative;
   display: inline-block;
-  width: 60px;
-  height: 34px;
-  border-radius: $radius-medium;
+  flex: none;
+  width: $gx-switch-width;
+  height: $gx-switch-height;
+  vertical-align: middle;
 
   &__input {
-    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
 
-    &:checked {
-      & + #{$parent-selector}__slider {
-        background-color: $gb-color-component;
-      }
+    &:checked + #{$parent-selector}__slider {
+      background-color: $gb-color-primary;
 
-      & + #{$parent-selector}__slider::before {
-        transform: translateX($gx-switch-btn-size);
+      &::before {
+        transform: translateX($gx-switch-width - $gx-switch-height);
       }
     }
 
-    &:focus + #{$parent-selector}__slider {
-      box-shadow: 0 0 1px $gb-color-component;
+    &:focus-visible + #{$parent-selector}__slider {
+      outline: 2px solid $gb-color-primary;
+      outline-offset: 2px;
     }
   }
 
@@ -34,21 +44,36 @@ $gx-switch-btn-size: 26px;
     left: 0;
     right: 0;
     bottom: 0;
-    cursor: pointer;
-    background-color: $gb-color-component;
-    border-radius: $radius-medium;
-    transition: 0.4s;
+    background-color: $gb-color-text-subtle;
+    border-radius: 999px;
+    transition: background-color 0.15s;
 
     &::before {
       position: absolute;
-      content: "";
-      height: $gx-switch-btn-size;
+      top: $gx-switch-offset;
+      left: $gx-switch-offset;
       width: $gx-switch-btn-size;
-      left: 4px;
-      bottom: 4px;
-      background-color: white;
-      transition: 0.4s;
-      border-radius: $radius-small;
+      height: $gx-switch-btn-size;
+      background-color: $color-white;
+      border-radius: 50%;
+      content: "";
+      transition: transform 0.15s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &::before {
+        transition: none;
+      }
+    }
+  }
+
+  &--disabled {
+    opacity: 0.45;
+
+    #{$parent-selector}__input {
+      cursor: not-allowed;
     }
   }
 }
@@ -57,20 +82,8 @@ $gx-switch-btn-size: 26px;
   $modifier-selector: &;
 
   @at-root #{$modifier-selector} {
-    #{$root-selector}__input {
-      &:checked {
-        & + #{$root-selector}__slider {
-          background-color: $active-color;
-        }
-
-        & + #{$root-selector}__slider::before {
-          transform: translateX($gx-switch-btn-size);
-        }
-      }
-
-      &:focus + #{$root-selector}__slider {
-        box-shadow: 0 0 1px $active-color;
-      }
+    #{$root-selector}__input:checked + #{$root-selector}__slider {
+      background-color: $active-color;
     }
   }
 }

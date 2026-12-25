@@ -4,11 +4,14 @@
   border-radius: $radius-large;
   padding: 24px;
   box-shadow: $gc-shadow-small;
-  transition: box-shadow 0.2s, border-color 0.2s;
 
-  &:hover {
-    border-color: $gb-color-border-strong;
-    box-shadow: $gc-shadow-default;
+  &--interactive {
+    transition: box-shadow 0.2s, border-color 0.2s;
+
+    &:hover {
+      border-color: $gb-color-border-strong;
+      box-shadow: $gc-shadow-default;
+    }
   }
 
   &--default {

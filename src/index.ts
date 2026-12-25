@@ -10,6 +10,7 @@ import Joystick from "src/components/Joystick";
 import Link from "src/components/Link";
 import Loader from "src/components/Loader";
 import Scroller from "src/components/Scroller";
+import Select from "src/components/Select";
 import Separator from "src/components/Separator";
 import Sidebar from "src/components/Sidebar";
 import SidebarGroup from "src/components/SidebarGroup";
@@ -49,6 +50,7 @@ export {
   Link,
   Loader,
   Scroller,
+  Select,
   Separator,
   Sidebar,
   SidebarGroup,
@@ -77,4 +79,5 @@ export {
 };
 
 export type { SegmentedControlOption } from "src/components/SegmentedControl";
+export type { SelectOption } from "src/components/Select";
 export type { StatModifier } from "src/components/Stat";
