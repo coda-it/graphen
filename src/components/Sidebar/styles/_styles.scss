@@ -1,5 +1,6 @@
 $gc-sidebar-width: 264px;
 $gc-sidebar-width-collapsed: 72px;
+$gc-sidebar-color-active: mix($color-black, $gb-color-primary, 16%);
 
 .gc-sidebar {
   display: flex;
@@ -58,7 +59,7 @@ $gc-sidebar-width-collapsed: 72px;
 
     &--active {
       background-color: $gb-color-info-soft;
-      color: $gb-color-primary;
+      color: $gc-sidebar-color-active;
 
       &::before {
         content: "";
@@ -206,7 +207,7 @@ $gc-sidebar-width-collapsed: 72px;
     &--active {
       border-left-color: $gb-color-primary;
       background-color: $gb-color-info-soft;
-      color: $gb-color-primary;
+      color: $gc-sidebar-color-active;
       font-weight: 600;
     }
   }
@@ -226,7 +227,7 @@ $gc-sidebar-width-collapsed: 72px;
   }
 
   &__suboption--active &__suboption-count {
-    color: $gb-color-primary;
+    color: $gc-sidebar-color-active;
   }
 
   &__footer {

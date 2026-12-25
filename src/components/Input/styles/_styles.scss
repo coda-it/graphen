@@ -16,6 +16,14 @@
     font-weight: 500;
   }
 
+  &__hint {
+    margin-top: $spacing-medium;
+    padding-left: 2px;
+    color: $gb-color-text-muted;
+    font-size: 13px;
+    line-height: $font-line-height-normal;
+  }
+
   &__field {
     box-sizing: border-box;
     display: block;
@@ -67,8 +75,10 @@
     }
 
     &:disabled {
-      border: 0;
+      background: $gb-color-component-light;
+      border-color: $gb-color-border-strong;
       opacity: 0.6;
+      cursor: not-allowed;
     }
   }
 

@@ -1,9 +1,18 @@
 .gc-validation {
   &__message {
-    display: none;
+    margin-top: $spacing-small;
+    padding-left: 2px;
+    color: $gb-color-text-muted;
+    font-family: $gb-font;
+    font-size: 13px;
+    line-height: $font-line-height-normal;
 
-    .gc-validation:hover & {
-      display: block;
+    &--success {
+      color: $gb-color-success;
+    }
+
+    &--danger {
+      color: $gb-color-danger;
     }
   }
 }

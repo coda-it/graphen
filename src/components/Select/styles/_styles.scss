@@ -1,0 +1,66 @@
+.gc-select {
+  display: inline-block;
+
+  &--full {
+    display: block;
+    width: 100%;
+  }
+
+  &__label {
+    @extend .gc-input__label;
+  }
+
+  &__hint {
+    @extend .gc-input__hint;
+  }
+
+  &__control {
+    position: relative;
+  }
+
+  &__field {
+    @extend .gc-input__field;
+
+    padding-right: 38px;
+    appearance: none;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    &--success {
+      @extend .gc-input__field--success;
+    }
+
+    &--danger {
+      @extend .gc-input__field--danger;
+    }
+  }
+
+  &--medium &__field {
+    height: 40px;
+    font-size: 14px;
+  }
+
+  &__icon {
+    position: absolute;
+    top: 0;
+    right: 12px;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    color: $gb-color-text-muted;
+    pointer-events: none;
+
+    svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentcolor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+}
